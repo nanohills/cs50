@@ -1,0 +1,25 @@
+sort1 uses: Bubble Sort
+
+How do you know?: On doubling the number of items, the time nearly quadrouples.
+reversed5000 takes 0.74s, while reversed10000 takes 0.280s. This corresponds to a time complexity
+of O(n^2), which rules out merge sort. While reversed50000 takes 5.342s to execute, sorted50000 takes
+only 0.812s. Which suggests that the worst case scenario (a reversed array) does not take the same
+time to run as a sorted array. This rules out selection sort, as it has no such mechanism. Which leaves
+us with bubble sort.
+
+
+sort2 uses: Merge Sort
+
+How do you know?: On doubling the size of the array, the time doesn't increase significantly (n^2).
+Therefore the time complexity is not n^2 which rules out both insertion and bubble sort, leaving
+us with only Merge Sort. The deduction is further supported by the fact that the worst case scenario,
+reversed50000 takes 0.731s, which is the same time that sorted50000 takes to run, 0.731s, indicating
+that it has no mechanism for speeding up the sorting process if the array is already sorted. It is
+also the fastest of the three sortng algorithms.
+
+
+sort3 uses: Selection Sort
+
+How do you know?: The time for sorting reversed50000 is very similar to that of sorted50000 as
+well as that of random50000. This rules out bubble sort. The time complexity is algo not n*log(n),
+ruling out merge sort.
