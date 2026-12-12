@@ -13,6 +13,8 @@ def main():
 
     with open(db_file, newline="") as csvfile:
         reader = csv.DictReader(csvfile)
+        if reader.fieldnames is None:
+            return
         strs = reader.fieldnames[1:]  # every other field other than "name"
         db_data = list(reader)
 
