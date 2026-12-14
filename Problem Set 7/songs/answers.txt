@@ -1,0 +1,7 @@
+1. Find the average energy, valence and danceability of the table,
+   then check which 2 moods are the closest to that values.
+
+2. A listener may have listened to many different artists,
+   which would ruin the average. We could try giving more weight
+   to the songs the user played more than the others. So we could
+   calculate a weighted median of the above.

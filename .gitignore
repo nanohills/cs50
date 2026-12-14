@@ -1,3 +1,5 @@
 .vscode/
 .devcontainer.json
 .zshrc
+*.db
+Problem Set 7/movies/movies.db
