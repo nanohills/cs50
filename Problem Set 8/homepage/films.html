@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>/home/nano/interests/films</title>
+    </head>
+
+    <body>
+        <nav>
+            <ul class="nav justify-content-end">
+                <li class="nav-item">
+                    <a class="nav-link" href="/index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/interests">Interests</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/music">Music</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/films">Films</a>
+                </li>
+            </ul>
+        </nav>
+
+        <section class="films">
+            <h1>/films</h1>
+
+            <h2>favourites</h2>
+            <div id="favs" class="favs"></div>
+
+            <a class="lb-link" href="https://letterboxd.com/argonvs/" target="_blank" rel="noopener noreferrer">
+                <span class="lb-label">letterboxd</span>
+                <span class="lb-handle">@argonvs</span>
+                <span class="lb-arrow" aria-hidden="true">→</span>
+            </a>
+        </section>
+
+        <script>
+            (function () {
+                // Leave a link or image empty if you don't have one.
+                const favourites = [
+                    {
+                        title: '2001: A Space Odyssey',
+                        year: '1968',
+                        link: 'https://letterboxd.com/film/2001-a-space-odyssey/',
+                        image: 'https://a.ltrbxd.com/resized/sm/upload/x3/fx/ae/ju/2001-space-odyssey-120-1200-1200-675-675-crop-000000.jpg?v=37a8a99963'
+                    },
+                    {
+                        title: 'Taste of Cherry',
+                        year: '1997',
+                        link: 'https://letterboxd.com/film/taste-of-cherry/',
+                        image: 'https://a.ltrbxd.com/resized/sm/upload/p4/rv/0c/k5/taste-1200-1200-675-675-crop-000000.jpg?v=b0d08e59d8'
+                    },
+                    {
+                        title: 'All About Lily Chou-Chou',
+                        year: '2001',
+                        link: 'https://letterboxd.com/film/all-about-lily-chou-chou/',
+                        image: 'https://a.ltrbxd.com/resized/sm/upload/8i/hk/cq/31/k6BHXMBS7QACEuh2Nw1656OX4qT-1200-1200-675-675-crop-000000.jpg?v=65d36381c6'
+                    }
+                ];
+                const numerals = ['I.', 'II.', 'III.'];
+
+                function el(tag, className, text) {
+                    const node = document.createElement(tag);
+                    if (className) node.className = className;
+                    if (text !== undefined) node.textContent = text;
+                    return node;
+                }
+
+                function favCard(film, index) {
+                    const figure = el('figure', 'fav');
+
+                    const frame = el(film.link ? 'a' : 'div', 'frame');
+                    if (film.link) {
+                        frame.href = film.link;
+                        frame.target = '_blank';
+                        frame.rel = 'noopener noreferrer';
+                    }
+
+                    if (film.image) {
+                        const still = el('img', 'still');
+                        still.src = film.image;
+                        still.alt = film.title + ' still';
+                        still.loading = 'lazy';
+                        frame.append(still);
+                    } else {
+                        frame.append(el('div', 'still still-blank', film.title));
+                    }
+
+                    const caption = el('figcaption');
+                    caption.append(
+                        el('span', 'numeral', numerals[index]),
+                        el('h3', 'name', film.title),
+                        el('p', 'meta', film.year)
+                    );
+
+                    figure.append(frame, caption);
+                    return figure;
+                }
+
+                document.getElementById('favs').append(...favourites.map(favCard));
+            })();
+        </script>
+    </body>
+</html>

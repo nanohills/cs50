@@ -1,0 +1,31 @@
+HTML tags used (excluding html, head, body, and title):
+1. nav
+2. ul
+3. li
+4. a
+5. section
+6. h1
+7. h2
+8. h3
+9. p
+10. img
+11. figure
+12. figcaption
+13. span
+14. div
+15. strong
+16. em
+
+CSS properties used in styles.css:
+1. font-family
+2. font-size
+3. color
+4. margin
+5. padding
+6. border
+7. background
+8. display
+9. grid-template-columns
+10. aspect-ratio
+
+JavaScript and Bootstrap: JavaScript builds the favourites on the films page from a list in the page, and on the music page it reads each album cover to color its shelf spine with the cover's average color, while Bootstrap supplies the navigation bar classes (nav, nav-item, nav-link, justify-content-end, and active).

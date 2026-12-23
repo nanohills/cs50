@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trivia!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const normalize = text => text.trim().toLowerCase();
+
+            function showFeedback(element, isCorrect) {
+                element.textContent = isCorrect ? 'Correct!' : 'Incorrect';
+                element.classList.remove('correct-answer', 'incorrect-answer');
+                element.classList.add(isCorrect ? 'correct-answer' : 'incorrect-answer');
+            }
+
+            document.querySelector('.questions').addEventListener('click', event => {
+                const button = event.target.closest('button');
+                if (!button) return;
+
+                const question = button.closest('.question');
+                if (question.classList.contains('answered')) return;
+                question.classList.add('answered');
+
+                const correct = question.dataset.answer;
+                const isCorrect = button.dataset.choice === correct;
+
+                button.classList.add(isCorrect ? 'correct' : 'wrong');
+
+                if (!isCorrect) {
+                    question
+                        .querySelector(`button[data-choice="${correct}"]`)
+                        .classList.add('correct');
+                }
+
+                showFeedback(question.querySelector('.feedback'), isCorrect);
+            });
+
+            const form = document.getElementById('free-response-form');
+            const input = document.getElementById('answer');
+            const feedback = form.querySelector('.feedback');
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+
+                const isCorrect = normalize(input.value) === form.dataset.answer;
+
+                input.classList.remove('correct', 'wrong');
+                input.classList.add(isCorrect ? 'correct' : 'wrong');
+                showFeedback(feedback, isCorrect);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="header">
+        <h1>Trivia!</h1>
+    </div>
+
+    <div class="container">
+        <div class="section mcq">
+            <h2>Part 1: Multiple Choice</h2>
+            <hr>
+            <div class="questions">
+                <div class="question" id="q1" data-answer="c">
+                    <h3>Question 1: Which Radiohead album was released on a pay-what-you-want basis?</h3>
+                    <p class="feedback" aria-live="polite"></p>
+                    <button data-choice="a">OK Computer</button>
+                    <button data-choice="b">Kid A</button>
+                    <button data-choice="c">In Rainbows</button>
+                    <button data-choice="d">Hail to the Thief</button>
+                </div>
+
+                <div class="question" id="q2" data-answer="c">
+                    <h3>Question 2: Who is the bassist of Radiohead?</h3>
+                    <p class="feedback" aria-live="polite"></p>
+                    <button data-choice="a">Thom Yorke</button>
+                    <button data-choice="b">Phil Selway</button>
+                    <button data-choice="c">Colin Greenwood</button>
+                    <button data-choice="d">Jonny Greenwood</button>
+                </div>
+
+                <div class="question" id="q3" data-answer="b">
+                    <h3>Question 3: Which Radiohead album famously had no singles?</h3>
+                    <p class="feedback" aria-live="polite"></p>
+                    <button data-choice="a">The Bends</button>
+                    <button data-choice="b">Kid A</button>
+                    <button data-choice="c">Amnesiac</button>
+                    <button data-choice="d">A Moon Shaped Pool</button>
+                </div>
+
+                <div class="question" id="q4" data-answer="d">
+                    <h3>Question 4: Which artist's song is the band "Radiohead" named after?</h3>
+                    <p class="feedback" aria-live="polite"></p>
+                    <button data-choice="a">Pink Floyd</button>
+                    <button data-choice="b">Neil Young</button>
+                    <button data-choice="c">David Bowie</button>
+                    <button data-choice="d">Talking Heads</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section free-response">
+            <h2>Part 2: Free Response</h2>
+            <hr>
+            <h3>Question 5: Jumped into the river, what did I see?</h3>
+            <form id="free-response-form" data-answer="black-eyed angels swam with me">
+                <p class="feedback" aria-live="polite"></p>
+                <input id="answer" name="answer" type="text" placeholder="A crocodile?" autocomplete="off" required>
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+    </div>
+</body>
+</html>
